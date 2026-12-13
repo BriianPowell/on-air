@@ -21,11 +21,13 @@
   ],
   "packageRules": [
     {
-      "description": "Nothing merges unattended: main requires an approving review, which the Renovate App cannot give. Every update is a pull request, and the CI workflow (gofmt, go mod tidy, tests) runs on it. gomodTidy keeps the CI check `go mod tidy` clean.",
+      "description": "Approve-to-merge. Every update is a pull request that GitHub auto-merges as soon as the required approval and the `check` workflow are in place; main requires one approving review, so your approval is the gate and nothing merges without it. rebaseWhen=conflicted stops Renovate from force-pushing (which would dismiss your approval) just because main moved.",
       "matchPackageNames": [
         "*"
       ],
-      "automerge": false
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true
     },
     {
       "description": "One pull request for minor and patch Go module updates.",
@@ -46,7 +48,7 @@
       ]
     },
     {
-      "description": "A major version always gets its own pull request, labelled major.",
+      "description": "A major version always gets its own pull request, labelled major. It merges the same way as the rest: once you approve it.",
       "matchUpdateTypes": [
         "major"
       ],
@@ -55,5 +57,6 @@
         "major"
       ]
     }
-  ]
+  ],
+  "rebaseWhen": "conflicted"
 }
