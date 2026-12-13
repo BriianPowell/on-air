@@ -18,7 +18,7 @@ jobs:
 
       - uses: actions/setup-go@v6
         with:
-          go-version-file: agent/.go-version
+          go-version-file: .go-version
           cache-dependency-path: agent/go.sum
 
       - name: Download modules and tools
@@ -68,7 +68,7 @@ jobs:
 
       - uses: actions/setup-go@v6
         with:
-          go-version-file: agent/.go-version
+          go-version-file: .go-version
           cache-dependency-path: agent/go.sum
 
       - name: go build
