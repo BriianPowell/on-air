@@ -3,6 +3,7 @@ module github.com/brianpowell/on-air
 go 1.26.3
 
 require (
+	github.com/brianpowell/on-air/protocol v0.0.0-00010101000000-000000000000
 	github.com/eclipse/paho.mqtt.golang v1.5.1
 	github.com/go-ole/go-ole v1.3.0
 	github.com/moutend/go-wca v0.3.0
@@ -30,3 +31,5 @@ require (
 )
 
 tool github.com/mgechev/revive
+
+replace github.com/brianpowell/on-air/protocol => ../protocol
