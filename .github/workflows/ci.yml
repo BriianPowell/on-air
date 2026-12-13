@@ -2,6 +2,10 @@ name: CI
 
 on:
   pull_request:
+  # Renovate pushes minor and patch updates straight to main after this check passes on its branch,
+  # so the check must also run on renovate/** pushes: a bare branch has no pull request to trigger it.
+  push:
+    branches: ['renovate/**']
 
 permissions:
   contents: read
